@@ -37,6 +37,58 @@ public class RoboticsTeamTest {
     void shouldRejectNegativeStudentsInSetter() {
     RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",5);
     assertThrows(IllegalArgumentException.class, () -> {team1.setNumStudents(-5);});
-    assertEquals(5, team1.getNumStudents());    }
+    assertEquals(5, team1.getNumStudents());
+    }
 
+    @Test
+    void shouldRejectEmptyTeamNumber() {
+    RoboticsTeam team1 = new RoboticsTeam("DMCyberPanthers","15005X",5);
+    assertThrows(IllegalArgumentException.class, () -> {team1.setTeamNumber("");});
+    assertEquals("15005X",team1.getTeamNumber());
+    }
+
+    @Test
+    void shouldRejectNullTeamNumber() {
+    RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",5);
+    assertThrows(IllegalArgumentException.class, () -> {team1.setTeamNumber(null);});
+    assertEquals("15005X",team1.getTeamNumber());
+    }
+
+    @Test
+    void shouldRejectEmptyTeamName() {
+        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",5);
+        assertThrows(IllegalArgumentException.class, () -> {team1.setTeamName("");});
+        assertEquals("SDMCyberPanthers",team1.getTeamName());
+    }
+    @Test
+    void shouldRejectNullTeamName() {
+        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",5);
+        assertThrows(IllegalArgumentException.class, () -> {team1.setTeamName(null);});
+        assertEquals("SDMCyberPanthers",team1.getTeamName());
+    }
+
+    @Test
+    void shouldRejectBlankTeamName() {
+    RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",5);
+    assertThrows(IllegalArgumentException.class, () -> {team1.setTeamName("   ");});
+    assertEquals("SDMCyberPanthers",team1.getTeamName());
+    }
+    @Test
+    void shouldAddOneStudent() {
+        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",5);
+        team1.addStudent();
+        assertEquals(6,team1.getNumStudents());
+    }
+    @Test
+    void shouldRemoveOneStudent() {
+        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",5);
+        team1.removeStudent();
+        assertEquals(4,team1.getNumStudents());
+    }
+    @Test
+    void shouldRejectRemovingStudentFromEmptyTeam() {
+        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",0);
+        assertThrows(IllegalArgumentException.class, team1::removeStudent);
+        assertEquals(0, team1.getNumStudents());
+    }
 }

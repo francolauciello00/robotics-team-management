@@ -9,13 +9,10 @@ public class RoboticsTeam {
 
     public RoboticsTeam(String teamName, String teamNumber, int numStudents) {
 
-        if (numStudents < 0) {
-            throw new IllegalArgumentException("Number of students cannot be negative");
-        }
 
-        this.teamName = teamName;
-        this.teamNumber = teamNumber;
-        this.numStudents = numStudents;
+        this.setTeamName(teamName);
+        this.setTeamNumber(teamNumber);
+        this.setNumStudents(numStudents);
 
     }
 
@@ -29,11 +26,31 @@ public class RoboticsTeam {
         return numStudents;
     }
     public void setNumStudents(int numStudents) {
-        if (numStudents > 0) {
+        if (numStudents >= 0) {
             this.numStudents = numStudents;
         }else  {
             throw new IllegalArgumentException("Number of students cannot be negative");
         }
+    }
+    public void setTeamNumber(String teamNumber){
+        if (teamNumber != null && !teamNumber.isBlank()) {
+            this.teamNumber = teamNumber;
+        }else  {
+            throw new IllegalArgumentException("Team number cannot be empty");
+        }
+    }
+    public void setTeamName(String teamName) {
+    if(teamName != null && !teamName.isBlank()) {
+        this.teamName = teamName;
+    }else   {
+        throw new IllegalArgumentException("Team name cannot be null or blank");
+        }
+    }
+    public void addStudent() {
+        setNumStudents(this.numStudents + 1);
+    }
+    public void removeStudent() {
+        setNumStudents(this.numStudents - 1);
     }
 
 }
