@@ -26,7 +26,7 @@ public class RoboticsTeam {
         return numStudents;
     }
     public void setNumStudents(int numStudents) {
-        if (numStudents >= 0) {
+        if (numStudents >= 0&&numStudents <= 10) {
             this.numStudents = numStudents;
         }else  {
             throw new IllegalArgumentException("Number of students cannot be negative");

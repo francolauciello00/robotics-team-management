@@ -6,11 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class RoboticsTeamTest {
     @Test
     public void shouldCreateRoboticsTeam() {
-        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",12);
+        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",10);
 
         assertEquals("SDMCyberPanthers",team1.getTeamName());
         assertEquals("15005X",team1.getTeamNumber());
-        assertEquals(12,team1.getNumStudents());
+        assertEquals(10,team1.getNumStudents());
     }
 
     @Test
@@ -29,7 +29,7 @@ public class RoboticsTeamTest {
 
     @Test
     void testSetNumStudents() {
-    RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",12);
+    RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",10);
     team1.setNumStudents(5);
         assertEquals(5,team1.getNumStudents());
     }
@@ -90,5 +90,11 @@ public class RoboticsTeamTest {
         RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",0);
         assertThrows(IllegalArgumentException.class, team1::removeStudent);
         assertEquals(0, team1.getNumStudents());
+    }
+    @Test
+    void shouldRejectAddingStudentWhenTeamIsFull() {
+        RoboticsTeam team1 = new RoboticsTeam("SDMCyberPanthers","15005X",10);
+        assertThrows(IllegalArgumentException.class, team1::addStudent);
+        assertEquals(10,team1.getNumStudents());
     }
 }
