@@ -94,3 +94,17 @@ GET http://localhost:8080/api/students/2
 ### Retrieve remaining students
 GET http://localhost:8080/api/students
 
+
+### Assign Alex Rivera to CyberEagles
+POST http://localhost:8080/api/students/1/team/CyberEagles
+
+### Verify Alex's team
+GET http://localhost:8080/api/students/1
+
+
+### Assign Alex to CyberEagles again
+POST http://localhost:8080/api/students/1/team/CyberEagles
+
+### Verify Alex's assignment
+GET http://localhost:8080/api/students/1
+
