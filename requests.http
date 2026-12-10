@@ -37,3 +37,60 @@ Content-Type: application/json
   "teamNumber": "15005C",
   "numStudents": 9
 }
+
+
+### Create a student
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Alex",
+  "lastName": "Rivera",
+  "gradeLevel": 7
+}
+
+### Get all students
+GET http://localhost:8080/api/students
+
+
+### Update Alex Rivera
+PUT http://localhost:8080/api/students/1
+Content-Type: application/json
+
+{
+  "firstName": "Alex",
+  "lastName": "Rivera",
+  "gradeLevel": 8
+}
+
+### Verify updated student
+GET http://localhost:8080/api/students/1
+
+
+### Create temporary student
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Student",
+  "gradeLevel": 6
+}
+
+
+### Delete temporary student
+DELETE http://localhost:8080/api/students/2
+
+### Verify student was deleted
+GET http://localhost:8080/api/students/2
+
+### Check remaining students
+GET http://localhost:8080/api/students
+
+
+### Confirm student 2 was deleted
+GET http://localhost:8080/api/students/2
+
+### Retrieve remaining students
+GET http://localhost:8080/api/students
+
