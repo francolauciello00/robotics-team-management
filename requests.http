@@ -1,0 +1,39 @@
+
+### Create CyberEagles
+POST http://localhost:8080/api/teams
+Content-Type: application/json
+
+{
+  "teamName": "CyberEagles",
+  "teamNumber": "15005C",
+  "numStudents": 6
+}
+
+### Get all robotics teams
+GET http://localhost:8080/api/teams
+
+### Create temporary team
+POST http://localhost:8080/api/teams
+Content-Type: application/json
+
+{
+  "teamName": "TestTeam",
+  "teamNumber": "99999X",
+  "numStudents": 2
+}
+
+### Delete temporary team
+DELETE http://localhost:8080/api/teams/TestTeam
+
+### Verify remaining teams
+GET http://localhost:8080/api/teams
+
+### Update CyberEagles to 9 students
+PUT http://localhost:8080/api/teams/CyberEagles
+Content-Type: application/json
+
+{
+  "teamName": "CyberEagles",
+  "teamNumber": "15005C",
+  "numStudents": 9
+}
